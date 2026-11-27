@@ -1,0 +1,20 @@
+IF DB_ID(N'TESTDB') IS NULL
+BEGIN
+    CREATE DATABASE TESTDB;
+END;
+GO
+
+USE TESTDB;
+GO
+
+IF OBJECT_ID(N'dbo.client', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.client (
+        id BIGINT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+        name VARCHAR(100) NOT NULL,
+        email VARCHAR(100) NULL UNIQUE,
+        phone VARCHAR(30) NULL,
+        created_date DATETIME NOT NULL CONSTRAINT DF_client_created_date DEFAULT GETDATE()
+    );
+END;
+GO

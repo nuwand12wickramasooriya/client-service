@@ -1,0 +1,102 @@
+2026-11-28T01:01:56.327+08:00  INFO 5096 --- [main] com.interview.client.ClientApplication   : Starting ClientApplication using Java 21.0.13 with PID 5096 (D:\Personal docs\Interview assesment\Maybank\client-service\target\classes started by nuwan in D:\Personal docs\Interview assesment\Maybank\client-service)
+2026-11-28T01:01:56.349+08:00  INFO 5096 --- [main] com.interview.client.ClientApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-11-28T01:01:57.337+08:00  INFO 5096 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-28T01:01:57.445+08:00  INFO 5096 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 98 ms. Found 1 JPA repository interface.
+2026-11-28T01:01:58.174+08:00  INFO 5096 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-11-28T01:01:58.196+08:00  INFO 5096 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-28T01:01:58.197+08:00  INFO 5096 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-11-28T01:01:58.330+08:00  INFO 5096 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-11-28T01:01:58.331+08:00  INFO 5096 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1922 ms
+2026-11-28T01:01:58.643+08:00  INFO 5096 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-11-28T01:01:58.729+08:00  INFO 5096 --- [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-11-28T01:01:58.771+08:00  INFO 5096 --- [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-11-28T01:01:59.220+08:00  INFO 5096 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-28T01:01:59.257+08:00  INFO 5096 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-28T01:02:00.111+08:00  INFO 5096 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection ConnectionID:1 ClientConnectionId: a05aaf0a-43b8-44c6-a4bb-283dc918458f
+2026-11-28T01:02:00.114+08:00  INFO 5096 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-28T01:02:01.245+08:00  INFO 5096 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-28T01:02:01.717+08:00  INFO 5096 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-28T01:02:02.178+08:00  WARN 5096 --- [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-28T01:02:02.535+08:00  INFO 5096 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-11-28T01:02:02.544+08:00  INFO 5096 --- [main] com.interview.client.ClientApplication   : Started ClientApplication in 6.832 seconds (process running for 7.485)
+2026-11-28T01:03:14.299+08:00  INFO 5096 --- [http-nio-8080-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-28T01:03:14.299+08:00  INFO 5096 --- [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-28T01:03:14.301+08:00  INFO 5096 --- [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-11-28T01:03:14.543+08:00  INFO 5096 --- [http-nio-8080-exec-2] c.i.c.p.l.RequestResponseLoggingFilter   : ================ REQUEST ================
+Method : POST
+URL : /api/clients
+Request Body :
+{
+  "name": "Kean Seng",
+  "email": "[REDACTED]",
+  "phone": "[REDACTED]"
+}
+2026-11-28T01:03:14.544+08:00  INFO 5096 --- [http-nio-8080-exec-2] c.i.c.p.l.RequestResponseLoggingFilter   : ================ RESPONSE ===============
+Status : 400
+Response Body :
+{"success":false,"message":"email: Email must be valid"}
+2026-11-28T01:03:40.301+08:00  INFO 5096 --- [http-nio-8080-exec-3] c.i.c.p.l.RequestResponseLoggingFilter   : ================ REQUEST ================
+Method : POST
+URL : /api/clients
+Request Body :
+{
+  "name": "Kean Seng",
+  "email": "[REDACTED]",
+  "phone": "[REDACTED]"
+}
+2026-11-28T01:03:40.302+08:00  INFO 5096 --- [http-nio-8080-exec-3] c.i.c.p.l.RequestResponseLoggingFilter   : ================ RESPONSE ===============
+Status : 201
+Response Body :
+{"success":true,"message":"Client created successfully"}
+2026-11-28T01:04:15.964+08:00  INFO 5096 --- [http-nio-8080-exec-8] c.i.c.p.l.RequestResponseLoggingFilter   : ================ REQUEST ================
+Method : GET
+URL : /api/clients/2
+Request Body :
+<empty>
+2026-11-28T01:04:15.965+08:00  INFO 5096 --- [http-nio-8080-exec-8] c.i.c.p.l.RequestResponseLoggingFilter   : ================ RESPONSE ===============
+Status : 200
+Response Body :
+{"success":true,"message":"Client retrieved successfully","data":{"id":2,"name":"Kean Seng","email":"[REDACTED]","phone":"[REDACTED]","createdDate":"2026-11-28T01:03:40.233"}}
+2026-11-28T01:04:25.328+08:00  INFO 5096 --- [http-nio-8080-exec-7] c.i.c.p.l.RequestResponseLoggingFilter   : ================ REQUEST ================
+Method : GET
+URL : /api/clients
+Request Body :
+<empty>
+2026-11-28T01:04:25.329+08:00  INFO 5096 --- [http-nio-8080-exec-7] c.i.c.p.l.RequestResponseLoggingFilter   : ================ RESPONSE ===============
+Status : 200
+Response Body :
+{"content":[{"id":1,"name":"John Doe Updated","email":"[REDACTED]","phone":"[REDACTED]","createdDate":"2026-11-27T18:02:21.513"},{"id":2,"name":"Kean Seng","email":"[REDACTED]","phone":"[REDACTED]","createdDate":"2026-11-28T01:03:40.233"}],"currentPage":0,"totalPages":1,"totalElements":2}
+2026-11-28T01:04:34.317+08:00  INFO 5096 --- [http-nio-8080-exec-4] c.i.c.p.l.RequestResponseLoggingFilter   : ================ REQUEST ================
+Method : GET
+URL : /api/external/users
+Request Body :
+<empty>
+2026-11-28T01:04:34.318+08:00  INFO 5096 --- [http-nio-8080-exec-4] c.i.c.p.l.RequestResponseLoggingFilter   : ================ RESPONSE ===============
+Status : 200
+Response Body :
+{"success":true,"message":"External users retrieved successfully","data":[{"id":1,"name":"Leanne Graham"},{"id":2,"name":"Ervin Howell"},{"id":3,"name":"Clementine Bauch"},{"id":4,"name":"Patricia Lebsack"},{"id":5,"name":"Chelsey Dietrich"},{"id":6,"name":"Mrs. Dennis Schulist"},{"id":7,"name":"Kurtis Weissnat"},{"id":8,"name":"Nicholas Runolfsdottir V"},{"id":9,"name":"Glenna Reichert"},{"id":10,"name":"Clementina DuBuque"}]}
+2026-11-28T01:24:08.344+08:00  WARN 5096 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m59s104ms541µs900ns).
+2026-11-28T01:30:26.500+08:00  INFO 5096 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-28T01:30:26.503+08:00  INFO 5096 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-11-28T01:30:26.511+08:00  INFO 5096 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-11-28T01:33:26.346+08:00  INFO 24044 --- [main] com.interview.client.ClientApplication   : Starting ClientApplication using Java 21.0.13 with PID 24044 (D:\Personal docs\Interview assesment\Maybank\client-service\target\classes started by nuwan in D:\Personal docs\Interview assesment\Maybank\client-service)
+2026-11-28T01:33:26.352+08:00  INFO 24044 --- [main] com.interview.client.ClientApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-11-28T01:33:27.767+08:00  INFO 24044 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-28T01:33:27.941+08:00  INFO 24044 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 160 ms. Found 1 JPA repository interface.
+2026-11-28T01:33:28.922+08:00  INFO 24044 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-11-28T01:33:28.950+08:00  INFO 24044 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-28T01:33:28.951+08:00  INFO 24044 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-11-28T01:33:29.110+08:00  INFO 24044 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-11-28T01:33:29.112+08:00  INFO 24044 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2670 ms
+2026-11-28T01:33:29.582+08:00  INFO 24044 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-11-28T01:33:29.705+08:00  INFO 24044 --- [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-11-28T01:33:29.765+08:00  INFO 24044 --- [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-11-28T01:33:30.367+08:00  INFO 24044 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-28T01:33:30.436+08:00  INFO 24044 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-28T01:33:31.150+08:00  INFO 24044 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection ConnectionID:1 ClientConnectionId: c866afbe-38a1-4a53-8164-61ff5d138c4f
+2026-11-28T01:33:31.154+08:00  INFO 24044 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-28T01:33:32.783+08:00  INFO 24044 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-28T01:33:33.782+08:00  INFO 24044 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-28T01:33:34.593+08:00  WARN 24044 --- [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-28T01:33:35.252+08:00  INFO 24044 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-11-28T01:33:35.268+08:00  INFO 24044 --- [main] com.interview.client.ClientApplication   : Started ClientApplication in 9.79 seconds (process running for 10.738)
