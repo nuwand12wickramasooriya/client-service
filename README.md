@@ -70,6 +70,6 @@ Import [`postman/Client-Management-API.postman_collection.json`](postman/Client-
 
 ## Logging and configuration
 
-Application logs, including API method, URL, status and JSON bodies, are written to `logs/application.log`. Email, phone, password, and token values are redacted; non-JSON bodies are omitted and logged bodies are capped. The database URL and allowed CORS origins can be overridden with `DB_URL` and `CORS_ALLOWED_ORIGINS`.
+Application logs, including API method, URL, status and JSON bodies, are written to `logs/application.log`. Email, phone, password, and token values are redacted; non-JSON bodies are omitted and logged bodies are capped. The database URL, allowed CORS origins, and external users endpoint can be overridden with `DB_URL`, `CORS_ALLOWED_ORIGINS`, and `EXTERNAL_USERS_URL`, respectively.
 
 The external service client uses a 3-second connection timeout and a 5-second read timeout.

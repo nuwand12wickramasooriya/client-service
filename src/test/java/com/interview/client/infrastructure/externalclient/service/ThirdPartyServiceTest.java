@@ -4,7 +4,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -25,6 +24,8 @@ import org.springframework.web.client.RestTemplate;
 @ExtendWith(MockitoExtension.class)
 class ThirdPartyServiceTest {
 
+    private static final String TEST_USERS_URL = "https://example.test/users";
+
     @Mock
     private RestTemplate restTemplate;
 
@@ -35,18 +36,19 @@ class ThirdPartyServiceTest {
     void getUsersMapsSuccessfulExternalResponse() {
         ExternalUserResponse[] response = {new ExternalUserResponse(1L, "Alice")};
         List<ExternalUser> expected = List.of(new ExternalUser(1L, "Alice"));
-        when(restTemplate.getForObject(anyString(), eq(ExternalUserResponse[].class))).thenReturn(response);
+        when(restTemplate.getForObject(eq(TEST_USERS_URL), eq(ExternalUserResponse[].class))).thenReturn(response);
         when(externalUserMapper.toDomain(response)).thenReturn(expected);
-        ThirdPartyService service = new ThirdPartyService(restTemplate, externalUserMapper);
+        ThirdPartyService service = new ThirdPartyService(restTemplate, externalUserMapper, TEST_USERS_URL);
 
         assertSame(expected, service.getUsers());
+        verify(restTemplate).getForObject(TEST_USERS_URL, ExternalUserResponse[].class);
         verify(externalUserMapper).toDomain(response);
     }
 
     @Test
     void getUsersThrowsWhenExternalResponseIsNull() {
-        when(restTemplate.getForObject(anyString(), eq(ExternalUserResponse[].class))).thenReturn(null);
-        ThirdPartyService service = new ThirdPartyService(restTemplate, externalUserMapper);
+        when(restTemplate.getForObject(eq(TEST_USERS_URL), eq(ExternalUserResponse[].class))).thenReturn(null);
+        ThirdPartyService service = new ThirdPartyService(restTemplate, externalUserMapper, TEST_USERS_URL);
 
         ExternalServiceException exception = assertThrows(ExternalServiceException.class, service::getUsers);
 
@@ -57,8 +59,8 @@ class ThirdPartyServiceTest {
     @Test
     void getUsersTranslatesRestClientFailure() {
         RestClientException cause = new RestClientException("Unavailable");
-        when(restTemplate.getForObject(anyString(), eq(ExternalUserResponse[].class))).thenThrow(cause);
-        ThirdPartyService service = new ThirdPartyService(restTemplate, externalUserMapper);
+        when(restTemplate.getForObject(eq(TEST_USERS_URL), eq(ExternalUserResponse[].class))).thenThrow(cause);
+        ThirdPartyService service = new ThirdPartyService(restTemplate, externalUserMapper, TEST_USERS_URL);
 
         ExternalServiceException exception = assertThrows(ExternalServiceException.class, service::getUsers);
 

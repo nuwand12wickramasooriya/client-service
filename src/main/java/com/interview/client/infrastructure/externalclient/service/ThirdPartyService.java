@@ -7,23 +7,30 @@ import com.interview.client.infrastructure.externalclient.dto.ExternalUserRespon
 import com.interview.client.infrastructure.externalclient.mapper.ExternalUserMapper;
 
 import java.util.List;
-import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestTemplate;
 
 @Service
-@RequiredArgsConstructor
 public class ThirdPartyService implements ExternalUserService {
-
-    private static final String USERS_URL = "https://jsonplaceholder.typicode.com/users";
 
     private final RestTemplate restTemplate;
     private final ExternalUserMapper externalUserMapper;
+    private final String usersUrl;
+
+    public ThirdPartyService(
+            RestTemplate restTemplate,
+            ExternalUserMapper externalUserMapper,
+            @Value("${app.external-users.url}") String usersUrl) {
+        this.restTemplate = restTemplate;
+        this.externalUserMapper = externalUserMapper;
+        this.usersUrl = usersUrl;
+    }
 
     public List<ExternalUser> getUsers() {
         try {
-            ExternalUserResponse[] users = restTemplate.getForObject(USERS_URL, ExternalUserResponse[].class);
+            ExternalUserResponse[] users = restTemplate.getForObject(usersUrl, ExternalUserResponse[].class);
             if (users == null) {
                 throw new ExternalServiceException("External user service returned an empty response", null);
             }
