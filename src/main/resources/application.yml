@@ -3,8 +3,10 @@ server:
 
 spring:
   datasource:
-    url: ${DB_URL:jdbc:sqlserver://localhost;instanceName=MSSQLSERVER02;databaseName=TESTDB;encrypt=true;trustServerCertificate=true;integratedSecurity=true}
-    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/customer_db}
+    username: ${DB_USERNAME:customer_user}
+    password: ${DB_PASSWORD:local_dev_password}
+    driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
       ddl-auto: update
